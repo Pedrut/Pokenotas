@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokenotas By: Pedro B</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<h1>Pokenotas by: Pedro B</h1>
+
+<div class="card">
+<h3>Adicionar Aluno</h3>
+<input id="matricula" placeholder="Matrícula">
+<input id="nome" placeholder="Nome">
+<select id="pokemonSelect"></select>
+<input id="nota" type="number" placeholder="Nota">
+<button onclick="addAluno()">Adicionar</button>
+
+<br><br>
+
+<button onclick="resetarAlunos()" style="background:red;color:white;">
+  Resetar Tudo
+</button>
+<button onclick="exportarExcel()"> Exportar Excel</button>
+<input type="file" id="importarExcel">
+<button onclick="importarExcel()">Importar Excel</button>
+</div>
+
+<div class="pokedex">
+  <div class="tela">
+    <img id="pokemonImg">
+    <h2 id="alunoAtual">---</h2>
+    <p id="tipo"></p>
+    <p id="pontos"></p>
+    <p id="nivel"></p>
+    <p id="notas"></p>
+
+    <div class="xp-bar">
+    <div id="xpFill"></div>
+    
+    </div>
+    <p id="xpTexto"></p>
+    <div id="evolucao" class="evolucao">EVOLUINDO...</div>
+  </div>
+
+  
+  
+
+  <div class="nav">
+    <button onclick="anterior()">◀</button>
+    <button onclick="proximo()">▶</button>
+  </div>
+
+  <div class="controles">
+    <input id="novaNota" type="number" placeholder="Nova nota">
+    <button onclick="addNota()">+ Nota</button>
+  </div>
+</div>
+
+<div class="card">
+<h3>Ranking Geral</h3>
+<table>
+<thead>
+<tr>
+<th>Matrícula</th>
+<th>Nome</th>
+<th>Pokémon</th>
+<th>Notas</th>
+<th>Pontos</th>
+<th>Nível</th>
+</tr>
+</thead>
+<tbody id="ranking"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>Ranking por Tipo</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Pontos Totais</th>
+</tr>
+</thead>
+<tbody id="rankingTipo"></tbody>
+</table>
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
